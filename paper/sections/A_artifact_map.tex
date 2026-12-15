@@ -1,0 +1,47 @@
+\section{Formalization and Artifact Map}
+\label{app:artifact-map}
+
+Sections~\ref{sec:prelim}--\ref{sec:kleene} correspond to the Lean~4.34.0 core-only modules and pure-stdlib Python verification scripts in \texttt{gapb-adaptivity-price} (version~0.4.0, continuing \cite{yang_paper1_2026,yang_wcy2_2026,yang_hub_2026}, Table~\ref{tab:artifact-map}).
+All Lean targets build via \texttt{lake build}, \texttt{Axcheck.lean}, and \texttt{AxcheckAll.lean} with zero Mathlib dependencies and zero forbidden axioms, paired with the failing negative control \texttt{Mut\_drop\_hbot.lean} (\texttt{exit 1}).
+The scripts \texttt{verify\_gapb\_all.py}, \texttt{verify\_paper\_numbers.py}, and \texttt{build\_paper.py} enforce the numerical and build gates.
+
+\begin{table}[!htbp]
+\centering
+\caption{Traceability map linking claims to Lean~4.34.0 and Python artifacts.}
+\label{tab:artifact-map}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\renewcommand{\arraystretch}{0.88}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.17\textwidth} >{\raggedright\arraybackslash}p{0.26\textwidth} >{\raggedright\arraybackslash}p{0.53\textwidth} @{}}
+\toprule
+Claim & Module / Script & Exact Theorem / Verification Target \\
+\midrule
+Def.~\ref{def:carriers}--\ref{def:criteria}, Lemma~\ref{lem:soundness} &
+\texttt{GapB/\allowbreak Basic.lean}, \texttt{GapB/\allowbreak Sound.lean}, \texttt{GapB/\allowbreak Kleene.lean}, \texttt{GapB/\allowbreak KleeneComplete.lean} &
+\texttt{IG\_cut}, \texttt{DG\_cut}, \texttt{one\_gate\_sound\_IG}, \texttt{one\_gate\_sound\_DG}, \texttt{one\_gate\_sound\_K3}, \texttt{critK3\_iff\_preservation} \\
+Theorem~\ref{thm:dag-sound} &
+\texttt{GapB/\allowbreak Wiring.lean}, \texttt{Mut\_drop\_hbot.lean} &
+\texttt{TwoGateDAG}, \texttt{two\_gate\_parallel\_to\_dag}, \texttt{two\_gate\_dag\_sound}, \texttt{no\_two\_gate\_dag\_of\_certificate}, \texttt{d4\_join\_extension}, negative control (\texttt{exit 1}) \\
+Prop.~\ref{prop:w50-dec}, Theorem~\ref{thm:w50-upper} &
+\texttt{GapB/\allowbreak W50Upper.lean}, \texttt{verification/\allowbreak W50.txt} &
+\texttt{W50\_table\_parity}, \texttt{W50\_equiv}, \texttt{W50\_dec\_ge\_one}, \texttt{W50\_dec\_le\_one}, \texttt{W50\_three\_IG\_gate\_pres}, \texttt{W50\_three\_IG\_gate\_circuit}, \texttt{M\_W50} \\
+Corollary~\ref{cor:w50-hybrid}, Table~\ref{tab:w50-facts} &
+\texttt{replay\_cand50.py}, \texttt{replay\_crosscheck.py}, \texttt{upper\_bound\_W50\_3gate.py} &
+Full $7{,}828{,}354 \times 4$ discharge (\texttt{28.36\,s}), $400 \times 4 = 1{,}600$ literal cross-check ($0$ mismatches), $64$-row / $4{,}096$-pt \texttt{M\_W50} check \\
+Theorem~\ref{thm:n2-kleene} &
+\texttt{GapB/\allowbreak Kleene.lean}, \texttt{KleeneComplete.lean}, \texttt{Sanity.lean} &
+\texttt{not\_critK3\_f0}, \texttt{k3\_no\_one\_gate}, \texttt{every\_D4\_one\_gate\_routes\_through\_C}, \texttt{f0\_exactly\_two\_K3\_circuit}, \texttt{routes\_nonvacuous} \\
+Theorem~\ref{thm:car-o04}, Table~\ref{tab:kleene-loci} &
+\texttt{GapB/\allowbreak KleeneGap.lean} &
+\texttt{car\_o04\_preservation\_circuit\_gap} (bundling \texttt{fH3\_essential}, \texttt{fH3\_one\_gate\_K3\_preservation}, \texttt{fH3\_no\_one\_gate\_K3\_circuit}, \texttt{fH3\_two\_gate\_K3\_circuit}), plus \texttt{fH3\_one\_gate\_D4\_circuit\_C\_free\_gate} and \texttt{fH3\_every\_one\_gate\_postprocessor\_routes\_through\_C} \\
+Axiom audit ($93/93$) &
+\texttt{lean/\allowbreak Axcheck.lean}, \texttt{lean/\allowbreak AxcheckAll.lean}, \texttt{verification/\allowbreak axcheck.log} &
+$53$ headline entries in \texttt{Axcheck.lean} ($52$ theorems plus \texttt{two\_gate\_parallel\_to\_dag}: $12$ none, $24$ \texttt{[propext]}, $17$ \texttt{[propext, Quot.sound]}), and all $93$ public theorems plus \texttt{two\_gate\_parallel\_to\_dag} ($94$ entries: $35$ none, $42$ \texttt{[propext]}, $17$ \texttt{[propext, Quot.sound]}) in \texttt{AxcheckAll.lean} \\
+Python master suite &
+\texttt{verification/\allowbreak verify\_gapb\_all.py} &
+Reproduces checks (a)--(h) (\texttt{gapb\_verification.json}) including $n = 2$ $81/81$ census, $n = 3, 4$ fork check, and AST pure-stdlib audit \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

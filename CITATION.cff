@@ -1,0 +1,11 @@
+cff-version: 1.1.0
+message: "If you use this work, please cite it as below."
+authors:
+  - family-names: Yang
+    given-names: Won Chul
+    orcid: "https://orcid.org/0009-0004-6447-2688"
+title: "Two-Gate Adaptivity Surcharge and Kleene Resource Separation on Dual-Rail Circuits"
+version: 0.4.0
+date-released: 2026-12-15
+license: Apache-2.0
+repository-code: "https://github.com/ycmath/gapb-adaptivity-price"

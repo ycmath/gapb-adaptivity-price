@@ -1,0 +1,11 @@
+equivariant functions: 81 base monotone: 13
+first preservation-only witness: g2= (0, 0, 0, 0, 0, 1, 0, 2, 0) h2= (0, 1, 2, 0, 1, 2, 0, 1, 2)
+postprocessor extension: False
+opposing outputs with a common upper: [(1, 6, (0, 1, 0, 1), (2, 0, 1, 0)), (3, 2, (1, 0, 2, 0), (0, 2, 0, 2))]
+first circuit-compatible witness:
+g1 (0, 0, 0, 0, 0, 1, 0, 2, 0)
+h1 (0, 0, 0, 2, 2, 2, 1, 1, 1)
+g2 (0, 0, 0, 1, 1, 1, 2, 2, 2)
+h2 (0, 1, 2, 0, 1, 2, 0, 1, 2)
+r1 (0, 0, 0, 2, 2, 1, 1, 2, 1)
+r2 (0, 1, 2, 1, 1, 1, 2, 2, 2)

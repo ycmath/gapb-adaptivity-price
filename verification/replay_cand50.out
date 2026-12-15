@@ -1,0 +1,6 @@
+monotone g+ on 6 rail bits: 7828354 (Dedekind M(6) = 7828354)
+first=IG second=IG: criterion holds for 0 g | part(i) violated 0 | invariant component 7828354
+first=IG second=DG: criterion holds for 0 g | part(i) violated 0 | invariant component 7828354
+first=DG second=IG: criterion holds for 0 g | part(i) violated 0 | invariant component 7828354
+first=DG second=DG: criterion holds for 0 g | part(i) violated 0 | invariant component 7828354
+certificate DISCHARGED (28s)

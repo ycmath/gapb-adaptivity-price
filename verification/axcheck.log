@@ -1,0 +1,53 @@
+'GapB.IG_cut' does not depend on any axioms
+'GapB.DG_cut' does not depend on any axioms
+'GapB.IG_dominance' does not depend on any axioms
+'GapB.DG_dominance' does not depend on any axioms
+'GapB.sign_no_flip' does not depend on any axioms
+'GapB.med_single_fault' does not depend on any axioms
+'GapB.one_gate_sound_IG' does not depend on any axioms
+'GapB.one_gate_sound_DG' does not depend on any axioms
+'GapB.not_labelable_of_invariant' depends on axioms: [propext]
+'GapB.two_gate_IG_first' depends on axioms: [propext]
+'GapB.two_gate_DG_first' depends on axioms: [propext]
+'GapB.no_two_gate_of_certificate' depends on axioms: [propext]
+'GapB.K3_cut' does not depend on any axioms
+'GapB.one_gate_sound_K3' does not depend on any axioms
+'GapB.critK3_imp_critIG' does not depend on any axioms
+'GapB.not_critK3_f0' depends on axioms: [propext]
+'GapB.M_in_G' depends on axioms: [propext]
+'GapB.contradiction_is_a_resource' depends on axioms: [propext]
+'GapB.routes_through_C' depends on axioms: [propext, Quot.sound]
+'GapB.critK3_iff_preservation' depends on axioms: [propext]
+'GapB.every_D4_one_gate_routes_through_C' depends on axioms: [propext, Quot.sound]
+'GapB.f0_exactly_two_K3_circuit' depends on axioms: [propext]
+'GapB.gate_inputs_extend_G' depends on axioms: [propext]
+'GapB.f0_two_gate_D4_extends' depends on axioms: [propext]
+'GapB.routes_nonvacuous' depends on axioms: [propext, Quot.sound]
+'GapB.gateOp_equiv' depends on axioms: [propext]
+'GapB.two_gate_parallel_to_dag' does not depend on any axioms
+'GapB.two_gate_dag_sound' depends on axioms: [propext]
+'GapB.no_two_gate_dag_of_certificate' depends on axioms: [propext]
+'GapB.d4_join_extension' depends on axioms: [propext, Quot.sound]
+'GapB.W50_table_parity' depends on axioms: [propext]
+'GapB.s64_invol' depends on axioms: [propext]
+'GapB.rel64_refl' depends on axioms: [propext]
+'GapB.rel64_trans' depends on axioms: [propext]
+'GapB.dv_s64' depends on axioms: [propext]
+'GapB.W50_equiv' depends on axioms: [propext]
+'GapB.W50_extrema' depends on axioms: [propext]
+'GapB.W50_dec_ge_one' depends on axioms: [propext]
+'GapB.W50_no_two_decreases' depends on axioms: [propext, Quot.sound]
+'GapB.W50_dec_le_one' depends on axioms: [propext, Quot.sound]
+'GapB.hmax_W50_eq_if' depends on axioms: [propext]
+'GapB.W50_three_IG_gate_pres' depends on axioms: [propext]
+'GapB.W50_three_IG_gate_circuit' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_isK3' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_equiv' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_bot' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_essential' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_one_gate_K3_preservation' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_one_gate_D4_circuit_C_free_gate' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_every_one_gate_postprocessor_routes_through_C' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_no_one_gate_K3_circuit' depends on axioms: [propext, Quot.sound]
+'GapB.fH3_two_gate_K3_circuit' depends on axioms: [propext, Quot.sound]
+'GapB.car_o04_preservation_circuit_gap' depends on axioms: [propext, Quot.sound]

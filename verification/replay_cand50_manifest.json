@@ -1,0 +1,30 @@
+{
+  "w50_txt_sha256": "35573263f5252f7a20caafd0565c7efa37026c64f51300f3039ded62dd100cb8",
+  "replay_cand50_py_sha256": "01a9ff31af04f50f99372afc661fb53affbbfee3ee74a0f217fa42907beb2e8a",
+  "replay_cand50_out_sha256": "4ac2c0a4a3bbc1d693c5d7b339ff7c425d2474cf47d1b01b1ab6352507d3e4b6",
+  "dedekind_M6": 7828354,
+  "discharged": true,
+  "elapsed_seconds": 28.36,
+  "tally": {
+    "IG_IG": {
+      "hold": 0,
+      "part_i_violated": 0,
+      "invariant_component": 7828354
+    },
+    "IG_DG": {
+      "hold": 0,
+      "part_i_violated": 0,
+      "invariant_component": 7828354
+    },
+    "DG_IG": {
+      "hold": 0,
+      "part_i_violated": 0,
+      "invariant_component": 7828354
+    },
+    "DG_DG": {
+      "hold": 0,
+      "part_i_violated": 0,
+      "invariant_component": 7828354
+    }
+  }
+}

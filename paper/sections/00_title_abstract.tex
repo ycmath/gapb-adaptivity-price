@@ -1,0 +1,19 @@
+\title{Two-Gate Adaptivity Surcharge and Kleene Resource Separation on Dual-Rail Circuits}
+\author{Won Chul Yang}
+\date{}
+
+\maketitle
+
+\begin{center}
+\textbf{Abstract}\\[0.5em]
+\begin{minipage}{0.88\textwidth}
+\small
+In non-adaptive formula computation over the resolved face $R = \{\T, \F\}$ of Belnap's dual-rail carrier $\Dfour$, negation complexity of nonconstant maps $R^n \to R$ over $\{\sqcap_R, \sqcup_R, \sigma_s\}$ equals the alternating-chain decrease invariant $\nuForm(f) = \mathrm{dec}(f)$.
+This paper investigates adaptive gate complexity $\nuIGDG(f)$ on partial dual-rail maps $\Dfour^n \to \Dfour$ in the $\mathrm{gapB\text{-}circuit}$ model, where monotone, rail-swap equivariant, extremal wiring $G$ is augmented by binary $P$-equivariant conditional coalescence gates $\IG(v, c)$ and $\DG(v, c)$.
+We prove a general two-gate DAG reduction theorem showing that any two-gate adaptive circuit realizing $f$ induces one of four ordered single-gate criteria over max-cut preorders parametrized by the first gate's left wire.
+Combining this mechanized reduction with an exhaustive bit-parallel certificate over all $M(6) = 7{,}828{,}354$ monotone six-input Boolean candidates rules out every two-gate DAG over $G \cup \{\IG, \DG\}$ for a concrete three-variable function $\Wfifty$ satisfying $\decK(\Wfifty) = 1$ (and realized on all $64$ inputs by an explicit single-$\tau$ non-monotone formula), while an explicit three-gate realization establishes $\nuIGDG(\Wfifty) = 3$, giving a strict $+2$ adaptivity surcharge above $\decK(\Wfifty) = 1$.
+We also separate the contradiction state $\C$ as a computational resource across two distinct loci in three-valued Kleene logic $\Kthree = \{\U, \T, \F\}$.
+At arity $2$, the abstaining merge $\fzero$ achieves $\nuIGDG(\fzero) = 1$ in $\Dfour$ while every single-gate $\Dfour$ circuit uses $\C$ on gate inputs and Kleene circuits require $\kappaK(\fzero) = 2$, matching an exhaustive $81$-function equality $\nuPres = \kappaK$ with counts $(13, 40, 28)$.
+At all arities $n = m + 3 \ge 3$, an explicit family $\fHthree{m}$ admits single-gate Kleene preservation $\nuPres(\fHthree{m}) = 1$ and a $\C$-free gate wire implementation whose $\Dfour$ postprocessor reaches $\C$ off-graph, while every monotone single-gate postprocessor fed by $\Kthree$-valued monotone gate inputs must output $\C$ and two Kleene gates suffice, yielding $\kappaK(\fHthree{m}) = 2 > 1 = \nuPres(\fHthree{m})$.
+\end{minipage}
+\end{center}

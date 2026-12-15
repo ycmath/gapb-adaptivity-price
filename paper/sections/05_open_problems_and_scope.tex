@@ -1,0 +1,17 @@
+\section{Scope and Open Problems}
+\label{sec:open-problems}
+
+The results in Sections~\ref{sec:prelim}--\ref{sec:kleene} separate adaptive DAG complexity $\nuIGDG$ from chain decrease count $\decK$ and isolate the two loci where Belnap's contradiction state $\C$ lowers Kleene circuit complexity $\kappaK$.
+Three verification boundaries govern the scope of these statements.
+First, the two-gate DAG reduction Theorem~\ref{thm:dag-sound}, the bound $\decK(\Wfifty) = 1$ in Proposition~\ref{prop:w50-dec}, the three-gate upper bound Theorem~\ref{thm:w50-upper}, the $\fzero$ separation in Theorem~\ref{thm:n2-kleene}, and the all-arity separation Theorem~\ref{thm:car-o04} for every $n = m + 3 \ge 3$ are mechanized in constructive core type theory.
+Second, the lower bound $\nuIGDG(\Wfifty) \ge 3$ in Corollary~\ref{cor:w50-hybrid} is verified at the hybrid tier combining the mechanized DAG reduction with exhaustive bit-parallel integer replay over all $7{,}828{,}354$ monotone candidates.
+Third, the complete $81$-function cost equivalence $\nuPres = \kappaK$ at arity $2$ in Theorem~\ref{thm:n2-kleene} is verified by finite exhaustive graph search.
+
+Two open problems remain for future investigation:
+\begin{enumerate}[label=\textbf{OP\arabic*.},leftmargin=2.4em,topsep=3pt,itemsep=1pt]
+\item (\emph{Pure algebraic proof for $\nuIGDG(\Wfifty) \ge 3$}) Replace the exhaustive $7{,}828{,}354$-candidate replay in Corollary~\ref{cor:w50-hybrid} with a structural algebraic or kernel-only obstruction proving $\nuIGDG(\Wfifty) \ge 3$ without enumerating $M(6)$.
+\item (\emph{General Kleene gap characterization}) Determine the maximum possible separation $\kappaK(f) - \nuPres(f)$ as a function of arity $n \ge 3$ and preservation depth $\nuPres(f) \ge 2$ over $\Kthree^n$, and characterize which adaptive $\mathrm{gapB\text{-}circuit}$ families achieve superlinear surcharges $\nuIGDG(f) - \decK(f)$ at higher arities.
+\end{enumerate}
+
+Generic automated proof-checking and prose-review tools assisted drafting and verification.
+The author reviewed every theorem statement, numerical computation, and proof step and takes full responsibility for the mathematical contents of this paper.

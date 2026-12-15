@@ -1,0 +1,24 @@
+\section{Introduction}
+\label{sec:intro}
+
+Inversion complexity in Boolean circuits obeys Markov's logarithmic formula $\lceil \log_2(d(f)+1) \rceil$ \cite{markov_1958} and Morizumi's linear formula counterpart $\nuForm(f) = d(f)$ \cite{morizumi_2009}, calibrated by classical functional clone theory \cite{post_1941,lau_2006,baker_pixley_1975}.
+On Belnap's four-state epistemic lattice $\Dfour = \{\U, \T, \F, \C\}$ equipped with the knowledge ordering $\leK$ and rail-swap involution $P$ \cite{belnap_1977}, Paper~II establishes the exact non-adaptive formula identity $\nuForm(f) = \mathrm{dec}(f)$ for nonconstant resolved-face operations $f \colon R^n \to R$ over $\{\sqcap_R, \sqcup_R, \sigma_s\}$ \cite{yang_paper1_2026,yang_wcy2_2026,yang_hub_2026}.
+Outside $R^n \to R$, partial functions $\Dfour^n \to \Dfour$ can leave $R$ and drop along $\leK$, so $\{\sqcap, \sqcup, P\}$ alone cannot realize them without conditional resolution or order-reversing negation $\tau$.
+
+Introducing conditional resolution gates inside an arbitrary directed acyclic wiring changes both the expressive mechanism and the optimal gate count.
+In the $\mathrm{gapB\text{-}circuit}$ model studied here, wires carry monotone, $P$-equivariant, extremal combinations $G$ over $\{\sqcap, \sqcup, P\}$, while adaptive gates apply binary $P$-equivariant conditional coalescence $\IG(v, c)$ (resolving $\U$ via $c$) and $\DG(v, c)$ (resolving $\C$ via $c$).
+These binary total operators differ structurally from unary non-equivariant partial gates because $P$-equivariance forces complementary rail behavior across $\T$ and $\F$ throughout every intermediate gate wire.
+
+Two central questions govern the cost of adaptivity and contradiction in $\mathrm{gapB\text{-}circuit}$.
+First, can an explicit function $f$ with $\decK(f) = 1$ require strictly more than two adaptive $\{\IG, \DG\}$ gates even under arbitrary two-gate DAG sharing and arbitrary monotone postprocessing?
+Second, when restricting intermediate wires and postprocessing from $\Dfour$ to Kleene's three-valued carrier $\Kthree = \{\U, \T, \F\}$ (omitting $\C$), does contradiction act as a resource solely inside adaptive gate inputs, or also inside monotone postprocessing at higher arity?
+
+Theorem~\ref{thm:dag-sound}, Corollary~\ref{cor:w50-hybrid}, and Theorem~\ref{thm:w50-upper} answer the first question at arity $3$ with an explicit witness $\Wfifty \colon \Dfour^3 \to \Dfour$.
+Formal kernel verification proves $\decK(\Wfifty) = 1$, constructs a three-$\IG$-gate realization via finite join extension, and reduces every two-gate DAG over $G \cup \{\IG, \DG\}$ to four ordered single-gate labelability tests over max-cut preorders.
+An exhaustive pure-integer bit-parallel certificate across all $M(6) = 7{,}828{,}354$ monotone Boolean six-input left wires finds zero surviving two-gate candidates across all four gate combinations, establishing $\nuIGDG(\Wfifty) = 3$ as a hybrid-tier bound with adaptivity surcharge $+2$ above $\decK(\Wfifty) = 1$ (whereas adding one $\tau$ gate suffices in a formula).
+
+Theorem~\ref{thm:n2-kleene} and Theorem~\ref{thm:car-o04} answer the second question by isolating two distinct resource loci for $\C$.
+At arity $2$, the two-source abstaining merge $\fzero$ requires $\kappaK(\fzero) = 2$ gates in $\Kthree$ while a single-gate $\Dfour$ circuit suffices, forcing every monotone single-gate $\Dfour$ circuit to route through $\C$ on gate inputs.
+Exhaustive enumeration of all $81$ equivariant $\Kthree^2 \to \Kthree$ functions shows $\nuPres(f) = \kappaK(f)$ everywhere, with counts $13$, $40$, and $28$ at costs $0$, $1$, and $2$.
+Starting at arity $3$, the two measures separate.
+For every $m \ge 0$ ($n = m + 3 \ge 3$), the constructive family $\fHthree{m}$ admits a single-gate $\Kthree$ preservation witness ($\nuPres(\fHthree{m}) = 1$) and even a $\Dfour$ circuit whose gate inputs and output avoid $\C$ across all of $\Kthree^{m+3}$, while every monotone single-gate postprocessor fed by $\Kthree$-valued monotone gate inputs and realizing $\fHthree{m}$ must output $\C$ at an off-graph point in $\Kthree^{m+4}$, forcing $\kappaK(\fHthree{m}) = 2$.

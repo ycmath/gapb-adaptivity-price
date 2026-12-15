@@ -1,0 +1,95 @@
+\section{Dual Resource Loci in Kleene Logic}
+\label{sec:kleene}
+
+Restricting wires and postprocessors from $\Dfour$ to Kleene's three-valued carrier $\Kthree = \{\U, \T, \F\}$ removes the contradiction state $\C$ and the gate $\DG$, leaving binary $P$-equivariant $\IG(v, c)$ as the sole adaptive primitive.
+Because $\Kthree$ lacks the join $\T \sqcup \F = \C$, contradiction acts as a computational resource in two distinct ways depending on arity.
+
+At arity $n = 2$, consider the two-source abstaining merge $\fzero(a, b) = \IG(a, b) \sqcap \IG(b, a)$, which agrees with resolved coinciding inputs, resolves against $\U$, and outputs $\U$ on conflicting inputs $(\T, \F)$ and $(\F, \T)$.
+
+\begin{theorem}[Locus 1: Contradiction in Gate Inputs at Arity Two]
+\label{thm:n2-kleene}
+Over $\Kthree^2$, the abstaining merge $\fzero$ satisfies $\nuPres(\fzero) = \kappaK(\fzero) = 2$.
+In $\Dfour^2$, $\fzero$ extends to a single-$\IG$-gate circuit realizing $\nuIGDG(\fzero) = 1$ via $g(a, b) = P a \sqcap b$, $h(a, b) = a \sqcup P a \sqcup b \sqcup P b$, and $M(a, b, r) = (a \sqcup b) \sqcap r \sqcap P r$, whereas every monotone $P$-equivariant single-gate $\Dfour$ circuit ($\IG$ or $\DG$) extending $\fzero$ evaluates to $\C$ on at least one gate input over $\Kthree^2$.
+Across all $81$ $P$-equivariant maps $\Kthree^2 \to \Kthree$ preserving $(\U, \U) \mapsto \U$, $\nuPres(f) = \kappaK(f)$ holds identically, with cost counts $13$ at cost $0$, $40$ at cost $1$, and $28$ at cost $2$.
+\end{theorem}
+
+\begin{proof}
+Evaluating $\mathrm{Crit}_{K_3}(\leK, s, \fzero)$ yields a $5$-step odd cycle connecting $(\U, \T)$, $(\T, \U)$, $(\T, \T)$, $(\T, \F)$, and $(\F, \T)$ across $\mathrm{Up}_{YS}$ and $\mathrm{Up}_{ZS}$, so Lemma~\ref{lem:soundness} excludes $\nuPres(\fzero) \le 1$ and $\kappaK(\fzero) \le 1$.
+For any single-$\IG$-gate $\Dfour$ circuit realizing an extension of $\fzero$ on $\Kthree^2$, avoiding $\C$ on both gate inputs over $\Kthree^2$ would yield a $\Kthree$-valued single-gate preservation witness by monotonicity and equivariance, contradicting $\nuPres(\fzero) \ge 2$.
+Similarly, for any single-$\DG$-gate $\Dfour$ circuit avoiding $\C$ on $g(\Kthree^2)$, the gate output collapses to $\DG(g, h) = g$ on $\Kthree^2$, forcing $\fzero$ to be monotone along $\leK$ on $\Kthree^2$ and contradicting $\fzero(\T, \U) = \T \not\leK \U = \fzero(\T, \F)$.
+Direct evaluation across all $16$ points of $\Dfour^2$ confirms the single-$\IG$-gate extension $(g, h, M)$.
+Conversely, lifting a four-wire two-gate witness $(g_1, h_1, g_2, h_2)$ to $G_2$ and extending the output via upward closures of $\T$ and $\F$ sources yields a valid two-gate $\Kthree$-preserving circuit realizing $\fzero$, while direct exhaustion over all $81$ equivariant functions verifies equality between preservation and circuit cost at arity $2$.
+\end{proof}
+
+Even at $n = 2$, a subtle separation already emerges in candidate two-gate witnesses.
+An initial preservation-only two-gate witness for $\fzero$ assigns conflicting $\T$ and $\F$ outputs to input pairs sharing a common upper bound in $\Kthree^4$, making $\Kthree$-valued monotone postprocessing impossible and requiring an alternative compatible two-gate witness.
+At arities $n \ge 3$, this obstruction separates $\nuPres$ from $\kappaK$ unconditionally on a single constructive family.
+
+For every $m \ge 0$ (arity $n = m + 3 \ge 3$), define $\fHthree{m} \colon \Dfour^{m+3} \to \Dfour$ by
+\[
+\fHthree{m}(x) = \bigl(\IG(x_0, x_1) \sqcap \IG(x_1, x_0)\bigr) \sqcap \bigsqcap_{i=0}^{m} \bigl(x_{i+2} \sqcup P(x_{i+2})\bigr).
+\]
+Notice that on $\Kthree$, $a \sqcup P(a)$ equals $\U$ at $a = \U$ and $\C$ at $a \in \{\T, \F\}$, acting as a non-$\U$ tail guard meeting $\fzero(x_0, x_1)$ with $\C$ (identity for $\sqcap$) when all tail coordinates are resolved, and forcing output $\U$ whenever any tail coordinate is $\U$.
+
+\begin{theorem}[Locus 2: Contradiction in Postprocessing for All $n \ge 3$]
+\label{thm:car-o04}
+For every $m \ge 0$ ($n = m + 3 \ge 3$), the function $\fHthree{m}$ satisfies the following five properties on $\Kthree^{m+3}$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt]
+\item All $m + 3$ input coordinates are essential on $\Kthree^{m+3}$.
+\item Single-gate Kleene preservation holds with $\nuPres(\fHthree{m}) = 1$.
+\item An explicit single-gate $\Dfour$-postprocessed circuit realizes $\fHthree{m}$ with $\C$-free gate inputs and gate output across all of $\Kthree^{m+3}$, while its postprocessor outputs $\C$ at $u^* = (\T, \F, \T, \dots, \T, \F) \in \Kthree^{m+4}$.
+\item Every monotone $\Dfour$-valued postprocessor $M$ realizing $\fHthree{m}$ from any monotone $\Kthree$-valued single $\IG$-gate $(g, h)$ must output $\C$ at some off-graph point in $\Kthree^{m+4}$, so $\kappaK(\fHthree{m}) \ge 2$.
+\item An explicit two-gate $\Kthree$-preserving circuit realizes $\fHthree{m}$, giving $\kappaK(\fHthree{m}) = 2 > 1 = \nuPres(\fHthree{m})$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (a), varying coordinate $0$ or $1$ from $\T$ to $\F$ on $(\T, \dots, \T)$ changes the output from $\T$ to $\U$, and varying coordinate $j \ge 2$ from $\T$ to $\U$ drops the tail factor to $\U$.
+For (b), define the three-coordinate witnesses
+\[
+g_{\mathrm{H3}}(x) = \bigl((x_0 \sqcap P x_1) \sqcup (P x_0 \sqcap x_1)\bigr) \sqcap x_2, \qquad
+h_{\mathrm{H3}}(x) = \bigl(x_0 \sqcup P x_0 \sqcup x_1 \sqcup P x_1\bigr) \sqcap P x_2.
+\]
+Both stay in $\Kthree$ whenever $x_2 \in \Kthree$, remain monotone and $P$-equivariant, and satisfy $\mathrm{Crit}_{K_3}$ and preservation monotonicity across all $\leK$-pairs on $\Kthree^{m+3}$ (case analysis splits on whether any tail coordinate is $\U$).
+For (c), meeting the tail factor with $M_4(a, b, c, r) = (a \sqcup b) \sqcap ((c \sqcap P r) \sqcup (P c \sqcap r))$ computes $\fHthree{m}$ whenever $r = \IG(g_{\mathrm{H3}}(x), h_{\mathrm{H3}}(x))$, keeps gate wires $\C$-free on $\Kthree^{m+3}$, and evaluates to $M_4(\T, \F, \T, \F) \sqcap \C = \C$ at $u^*$.
+
+For (d), let $(g, h)$ be any monotone $\Kthree$-valued single $\IG$-gate paired with any monotone $\Dfour$ postprocessor $M$ satisfying $M(x, \IG(g(x), h(x))) = \fHthree{m}(x)$ for all $x \in \Kthree^{m+3}$.
+Examine the fork of three points in $\Kthree^{m+3}$ sharing tail $\vec{t} = (\T, \dots, \T) \in \Kthree^{m+1}$:
+\[
+x_2 = (\U, \F, \vec{t}), \qquad
+x_3 = (\T, \U, \vec{t}), \qquad
+x_5 = (\T, \F, \vec{t}).
+\]
+Here $x_2 \leK x_5$ and $x_3 \leK x_5$, while $\fHthree{m}(x_2) = \F$, $\fHthree{m}(x_3) = \T$, and $\fHthree{m}(x_5) = \U$.
+Monotonicity of $M$ implies that $\IG(g(x_2), h(x_2)) \not\leK \IG(g(x_5), h(x_5))$ and $\IG(g(x_3), h(x_3)) \not\leK \IG(g(x_5), h(x_5))$.
+Applying the Kleene cut lemma on $\Kthree$ to both pairs forces $g(x_2) = g(x_3) = \U$ and $h(x_2) = h(x_3) = P(g(x_5))$ with $g(x_5) \in R$, hence
+\[
+\IG(g(x_2), h(x_2)) = \IG(g(x_3), h(x_3)) = P(g(x_5)) = v_0 \in \Kthree.
+\]
+Monotonicity of $M$ along $(x_3, v_0) \leK (x_5, v_0)$ and $(x_2, v_0) \leK (x_5, v_0)$ forces both $\T \leK M(x_5, v_0)$ and $\F \leK M(x_5, v_0)$, giving $M(x_5, v_0) = \C$.
+Because $M(x_5, \IG(g(x_5), h(x_5))) = \U$, the pair $(x_5, v_0)$ lies off-graph in $\Kthree^{m+4}$, ruling out every $\Kthree$-preserving postprocessor.
+Finally, for (e), running the two-gate $\Kthree$ circuit of Theorem~\ref{thm:n2-kleene} on $(x_0, x_1)$ and meeting with $\bigsqcap_{i=0}^{m} (x_{i+2} \sqcup P x_{i+2})$ realizes $\fHthree{m}$ with two $\Kthree$-valued $\IG$ gates and a monotone, $P$-equivariant, extremal, $\Kthree$-preserving postprocessor in $G_{m+5}$.
+\end{proof}
+
+Finite verification at $n = 3$ ($27$ points) and $n = 4$ ($81$ points) confirms all parts of Theorem~\ref{thm:car-o04}, exhaustively enumerates all $729$ raw $\Kthree^6$ assignments for $(g(x_2),\allowbreak h(x_2),\allowbreak g(x_3),\allowbreak h(x_3),\allowbreak g(x_5),\allowbreak h(x_5))$, identifies all $81$ monotone fork configurations, and finds exactly $2$ valid dual-cut pairs (both colliding at $v_0 = P(g(x_5))$).
+Table~\ref{tab:kleene-loci} summarizes both contradiction resource loci.
+
+\begin{table}[t]
+\centering
+\caption{Kleene preservation ($\nuPres$) versus Kleene circuit cost ($\kappaK$) across arities $2$, $3$, and $4$.}
+\label{tab:kleene-loci}
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Target & Arity $n$ & $\Kthree^n$ size & $\nuPres$ & $\kappaK$ \\
+\midrule
+Arity-$2$ census ($81$ maps) & $2$ & $9$ & $\{0:13,\ 1:40,\ 2:28\}$ & $\{0:13,\ 1:40,\ 2:28\}$ \\
+Abstaining merge $\fzero$ & $2$ & $9$ & $2$ & $2$ \\
+Gap witness $\fHthree{0}$ & $3$ & $27$ & $1$ & $2$ \\
+Gap witness $\fHthree{1}$ & $4$ & $81$ & $1$ & $2$ \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{table}

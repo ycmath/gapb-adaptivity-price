@@ -1,0 +1,105 @@
+\section{Two-Gate Wiring and Three-Gate Lower Bound}
+\label{sec:w50}
+
+In a general two-gate adaptive $\mathrm{gapB\text{-}circuit}$ DAG over $G \cup \{\IG, \DG\}$, the first gate reads safe combiners $(g_1(x), h_1(x))$ satisfying $h_1(\bot) = \U$ and $h_1(\top) = \C$ and emits $r_1(x) = \gamma_1(g_1(x), h_1(x))$.
+The second gate reads arbitrary monotone combiners $(g_2(x, r_1(x)), h_2(x, r_1(x)))$ satisfying $g_2(s(x), P(v)) = P(g_2(x, v))$ and emits $r_2(x) = \gamma_2(g_2(x, r_1(x)), h_2(x, r_1(x)))$, after which a monotone postprocessor $M$ computes $f(x) = M(x, r_1(x), r_2(x))$.
+Every parallel two-gate circuit (whose second gate ignores $r_1$) embeds directly into this DAG class by taking $g_2, h_2$ constant in their second argument.
+
+For any carrier preorder $(\alpha, \mathrm{rel}, \bot, \top)$ and candidate left wire $g_1 \colon \alpha \to \Dfour$, define the extremal right-wire templates $h_{\max,\IG}(x) = \U$ at $x = \bot$ and $\C$ elsewhere, and $h_{\max,\DG}(x) = \C$ at $x = \top$ and $\U$ elsewhere.
+Define the max-cut preorders $\mathrm{rel}_{\IG}(\mathrm{rel}, \bot, g_1)$ and $\mathrm{rel}_{\DG}(\mathrm{rel}, \top, g_1)$ by
+\begin{align*}
+\mathrm{rel}_{\IG}(x, z) &\iff \mathrm{rel}(x, z) \land \IG(g_1(x), h_{\max,\IG}(x)) \leK \IG(g_1(z), h_{\max,\IG}(z)), \\
+\mathrm{rel}_{\DG}(x, z) &\iff \mathrm{rel}(x, z) \land \DG(g_1(x), h_{\max,\DG}(x)) \leK \DG(g_1(z), h_{\max,\DG}(z)).
+\end{align*}
+Over $\Dfour$, pairs $x \leK z$ satisfy $\mathrm{rel}_{\IG}(x, z)$ precisely when $\neg(g_1(x) = \U \land x \ne \bot \land \isR(g_1(z)))$, and satisfy $\mathrm{rel}_{\DG}(x, z)$ precisely when $\neg(\isR(g_1(x)) \land g_1(z) = \C \land z \ne \top)$.
+
+\begin{theorem}[Two-Gate DAG Reduction and Finite Join Extension]
+\label{thm:dag-sound}
+Every two-gate adaptive $\mathrm{gapB\text{-}circuit}$ DAG realizing $f$ over $(\alpha, \mathrm{rel}, s, \bot, \top)$ satisfies the corresponding single-gate criterion over the max-cut preorder induced by $g_1$:
+\begin{align*}
+(\IG, \IG) &\implies \mathrm{Crit}_{\IG}(\mathrm{rel}_{\IG}(g_1), s, f), &
+(\IG, \DG) &\implies \mathrm{Crit}_{\DG}(\mathrm{rel}_{\IG}(g_1), s, f), \\
+(\DG, \IG) &\implies \mathrm{Crit}_{\IG}(\mathrm{rel}_{\DG}(g_1), s, f), &
+(\DG, \DG) &\implies \mathrm{Crit}_{\DG}(\mathrm{rel}_{\DG}(g_1), s, f).
+\end{align*}
+Moreover, for any $P$-equivariant finite map $f \colon \mathrm{Fin}\, N \to \Dfour$ preserving the pointwise order of $P$-equivariant wires $w \colon \mathrm{Fin}\, N \to \Dfour^k$ (mapping all-$\U$ wires to $\U$ and hitting $\C$), the explicit join extension
+\[
+\mathrm{joinExt}(f, w)(v) = \bigl(\bigvee_{x : w(x) \leK v} f_1(x),\ \bigvee_{x : w(x) \leK v} f_2(x)\bigr)
+\]
+is monotone on $\Dfour^k$, $P$-equivariant, maps all-$\U$ and all-$\C$ wires to $\U$ and $\C$, and satisfies $\mathrm{joinExt}(f, w)(w(x)) = f(x)$ for all $x \in \mathrm{Fin}\, N$.
+\end{theorem}
+
+\begin{proof}
+By joint $P$-equivariance of $\gamma_1 \in \{\IG, \DG\}$ and $P$-equivariance of both first-gate wires $g_1$ and $h_1$, we have $r_1(s(x)) = \gamma_1(P(g_1(x)), P(h_1(x))) = P(r_1(x))$, so setting $\tilde{g}_2(x) = g_2(x, r_1(x))$ and $\tilde{h}_2(x) = h_2(x, r_1(x))$ gives $\tilde{g}_2(s(x)) = P(\tilde{g}_2(x))$.
+If $\gamma_1 = \IG$ with $h_1(\bot) = \U$, max-cut dominance ($\IG$ cut refinement) implies that every pair passing $\mathrm{rel}_{\IG}(\mathrm{rel}, \bot, g_1)$ also satisfies $r_1(x) \leK r_1(z)$, making $\tilde{g}_2$ and $\tilde{h}_2$ monotone along $\mathrm{rel}_{\IG}$.
+Combining with monotonicity of $M$ reduces the DAG to a single-gate preservation factorization for $\gamma_2$ over $\mathrm{rel}_{\IG}$, and Lemma~\ref{lem:soundness} yields $\mathrm{Crit}_{\IG}$ or $\mathrm{Crit}_{\DG}$.
+The dual case $\gamma_1 = \DG$ with $h_1(\top) = \C$ follows identically from $\DG$ dominance.
+The join-extension properties follow directly from pointwise preservation of $f$ along $w$ and $P$-symmetry of the coordinatewise bit checks.
+\end{proof}
+
+Notice that the boundary condition $h_1(\bot) = \U$ is indispensable in Theorem~\ref{thm:dag-sound}.
+Removing $h_1(\bot) = \U$ breaks the max-cut dominance reduction step directly inside type-theoretic checking.
+
+Consider now the three-variable witness $\Wfifty \colon \Dfour^3 \to \Dfour$ defined on indices $x \in \{0, \dots, 63\}$ (packing dual rails $(v_0, v_1, v_2)$ into six bits) via the plus-rail integer mask $m_{50}$ and $P$-equivariant symmetry
+\[
+m_{50} = 11{,}577{,}628{,}796{,}297{,}989{,}324, \qquad
+\Wfifty(x) = \bigl(\mathrm{bit}_x(m_{50}),\ \mathrm{bit}_{s(x)}(m_{50})\bigr).
+\]
+Table~\ref{tab:w50-facts} records the exact invariants and verification counts for $\Wfifty$.
+
+\begin{table}[t]
+\centering
+\caption{Invariants and verification metrics for $\Wfifty \colon \Dfour^3 \to \Dfour$.}
+\label{tab:w50-facts}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Verified value \\
+\midrule
+Plus-rail mask $m_{50}$ & $11{,}577{,}628{,}796{,}297{,}989{,}324$ \\
+Strict decreasing ordered pairs $y \leK z$ & $148$ \\
+Length-two decrease chains along $\leK$ & $0$ \\
+Non-adaptive formula decrease count $\decK(\Wfifty)$ & $1$ \\
+Monotone $6$-input Boolean left-wire candidates ($M(6)$) & $7{,}828{,}354$ \\
+Surviving two-gate criteria across four gate pairs & $0$ \\
+Adaptive gate complexity $\nuIGDG(\Wfifty)$ & $3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proposition}[Chain Decrease Count and Single-$\tau$ Formula for $\Wfifty$]
+\label{prop:w50-dec}
+The function $\Wfifty$ is $P$-equivariant, preserves extrema ($\Wfifty(\U,\U,\U) = \U$ and $\Wfifty(\C,\C,\C) = \C$), and satisfies $\decK(\Wfifty) = 1$.
+Over all $64$ points of $\Dfour^3$, the explicit single-$\tau$ formula $(a \sqcap b \sqcap c) \sqcup (P a \sqcap \tau((b \sqcup P b) \sqcap (c \sqcup P c)))$ evaluates identically to $\Wfifty$.
+\end{proposition}
+
+\begin{proof}
+At $y = (\T,\U,\U)$ and $z = (\T,\T,\T)$, $y \leK z$ holds while $\Wfifty(y) = \F \not\leK \T = \Wfifty(z)$, giving $\decK(\Wfifty) \ge 1$.
+Exhaustive boolean decision over all $64 \times 64$ pairs verifies that no chain $a \leK b \leK c \leK d$ contains two knowledge drops, so induction along arbitrary finite $\leK$-chains yields at most one decrease.
+\end{proof}
+
+\begin{corollary}[Hybrid-Tier Two-Gate Impossibility for $\Wfifty$]
+\label{cor:w50-hybrid}
+Under the combined two-gate DAG reduction of Theorem~\ref{thm:dag-sound} and an exhaustive certificate over all $M(6) = 7{,}828{,}354$ monotone Boolean six-input functions, $\Wfifty$ admits no two-gate adaptive $\mathrm{gapB\text{-}circuit}$ realization over $G \cup \{\IG, \DG\}$, establishing $\nuIGDG(\Wfifty) \ge 3$ at the hybrid verification tier.
+\end{corollary}
+
+Every candidate $g_1 \in G_3$ satisfies $(g_1(x))_2 = (g_1(s(x)))_1$, so $g_1$ is uniquely determined by a monotone Boolean function $g_{1,+} \colon \{0, 1\}^6 \to \{0, 1\}$ ($7{,}828{,}354$ candidates including the two constants, $7{,}828{,}352$ preserving extrema).
+Bit-parallel evaluation across all $7{,}828{,}354 \times 4$ gate pairs finds $0$ satisfying candidates, $0$ violations of disjointness alone, and in every case a transition band ($\mathrm{Band}_Z$ or $\mathrm{Band}_Y$) containing at least one $s$-invariant connected component.
+A $400$-candidate ($1{,}600$-check) random cross-check against literal $\Dfour$ evaluation confirms $0$ row or criterion mismatches.
+We explicitly label the $\nuIGDG(\Wfifty) \ge 3$ lower bound as hybrid-tier because the DAG reduction is machine-checked in the proof assistant while the $7{,}828{,}354 \times 4$ exhaustion runs in an external integer verifier.
+
+\begin{theorem}[Constructive Three-Gate Realization and $+2$ Surcharge]
+\label{thm:w50-upper}
+There exists an explicit three-$\IG$-gate $\mathrm{gapB\text{-}circuit}$ realizing $\Wfifty$, with monotone $P$-equivariant extremal combiners in $G_5$ and $G_6$.
+Together with Corollary~\ref{cor:w50-hybrid}, $\nuIGDG(\Wfifty) = 3$, yielding a $+2$ adaptivity surcharge above $\decK(\Wfifty) = 1$.
+\end{theorem}
+
+\begin{proof}
+Set $c(a) = a \sqcap P(a)$ and define the first two gate pairs by
+\[
+g_1(v_0, v_1, v_2) = P(v_0) \sqcap c(v_1) \sqcap c(v_2), \qquad
+g_2(v_0, v_1, v_2) = P(v_1) \sqcap c(v_2),
+\]
+sharing $h_{\max}(x) = \U$ at $\bot$ and $\C$ elsewhere, with $r_i = \IG(g_i, h_{\max})$ for $i = 1, 2$.
+Over the induced preorder $\mathrm{rel}_{12}(x, z) \iff (x \leK z) \land r_1(x) \leK r_1(z) \land r_2(x) \leK r_2(z)$, the band $\mathrm{Band}_Z$ admits a labeling constant on comparability components and opposite under $s$ ($\mathrm{Labelable}$), yielding explicit monotone $P$-equivariant wires $(g_3, h_3)$ and $r_3 = \IG(g_3, h_3)$ such that $\Wfifty$ is monotone on $\mathrm{rel}_{12} \land (r_3(x) \leK r_3(z))$.
+Applying the join extension of Theorem~\ref{thm:dag-sound} to the five wires $(v_0, v_1, v_2, r_1, r_2)$ produces combiners in $G_5$ computing $(g_3, h_3)$ (verified across all $1{,}024$ points of $\Dfour^5$), and applying join extension to the six wires $(v_0, v_1, v_2, r_1, r_2, r_3)$ produces $M_{\Wfifty} \in G_6$ matching $\Wfifty$ on all $64$ truth-table inputs and satisfying monotonicity and $P$-equivariance across all $4{,}096$ points of $\Dfour^6$.
+\end{proof}

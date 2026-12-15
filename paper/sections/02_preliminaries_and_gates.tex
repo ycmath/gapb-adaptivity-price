@@ -1,0 +1,69 @@
+\section{Dual-Rail Carriers, Gates, and Criteria}
+\label{sec:prelim}
+
+\begin{definition}[Carriers $\Dfour$ and $\Kthree$, Clone $G$, and Adaptive Gates]
+\label{def:carriers}
+Represent Belnap's four-state carrier \cite{belnap_1977} (denoted $\mathcal{D}_4^{\mathrm{Belnap}}$ in companion taxonomy notes) by dual Boolean rails $\Dfour = \{0, 1\}^2$ with states
+$\U = (0, 0)$, $\T = (1, 0)$, $\F = (0, 1)$, and $\C = (1, 1)$.
+The knowledge order $a \leK b$ holds when $a_1 \le b_1$ and $a_2 \le b_2$, forming a lattice with meet
+$a \sqcap b = (a_1 \land b_1, a_2 \land b_2)$, join $a \sqcup b = (a_1 \lor b_1, a_2 \lor b_2)$, bottom $\U$, and top $\C$.
+The rail-swap involution $P(a_1, a_2) = (a_2, a_1)$ swaps $\T \leftrightarrow \F$ while fixing $\U$ and $\C$, and the order-reversing rail complement $\tau(a_1, a_2) = (\neg a_1, \neg a_2)$ swaps $\U \leftrightarrow \C$ and $\T \leftrightarrow \F$.
+Let $R = \{\T, \F\}$ be the resolved face ($\isR(a)$ holds when $a_1 \ne a_2$) and let $\Kthree = \{\U, \T, \F\} = \{a \in \Dfour : \neg(a_1 \land a_2)\}$ denote Kleene's three-valued sub-carrier.
+For any $n \ge 1$, write $s(x) = (P x_1, \dots, P x_n)$ for coordinatewise rail swap on $\Dfour^n$.
+The safe combinational clone $G_n$ consists of all functions $g \colon \Dfour^n \to \Dfour$ that are monotone under pointwise $\leK$, $P$-equivariant ($g(s(x)) = P(g(x))$), and extremal ($g(\U, \dots, \U) = \U$ and $g(\C, \dots, \C) = \C$).
+Define the two binary total conditional coalescence gates on $\Dfour$ by
+\[
+\IG(v, c) = \begin{cases} c & \text{if } v = \U, \\ v & \text{if } v \ne \U, \end{cases}
+\qquad
+\DG(v, c) = \begin{cases} c & \text{if } v = \C, \\ v & \text{if } v \ne \C. \end{cases}
+\]
+\end{definition}
+
+Direct finite evaluation shows $P(\IG(v, c)) = \IG(P v, P c)$, $P(\DG(v, c)) = \DG(P v, P c)$, and the duality $\tau(\IG(v, c)) = \DG(\tau v, \tau c)$.
+Crucial to the gate model is that $\IG(v, c)$ and $\DG(v, c)$ are binary, total, and $P$-equivariant on $\Dfour^2$, in contrast to unary non-equivariant partial gates.
+The non-monotone decrease count $\decK(f)$ of an equivariant map $f \colon \Dfour^n \to \Dfour$ is the maximum number of strict knowledge drops $a_i \leK b_i$ with $f(a_i) \not\leK f(b_i)$ along any $\leK$-chain in $\Dfour^n$.
+On the resolved face $R^n \to R$, Paper~II proves the exact formula identity $\nuForm(f) = \mathrm{dec}(f)$ for nonconstant maps over $\{\sqcap_R, \sqcup_R, \sigma_s\}$ \cite{yang_wcy2_2026}.
+On general maps $\Dfour^n \to \Dfour$, every expression built from $\{\sqcap, \sqcup, P\}$ is $\leK$-monotone ($\decK = 0$), so realizing non-monotone functions requires either adaptive gates $\{\IG, \DG\}$ or the order-reversing involution $\tau$.
+
+\begin{definition}[The $\mathrm{gapB\text{-}circuit}$ Complexity Model]
+\label{def:gapb-circuit}
+In the $\mathrm{gapB\text{-}circuit}$ model over $G \cup \{\IG, \DG\}$, a $t$-gate circuit computing $f \colon \Dfour^n \to \Dfour$ consists of $t$ adaptive gates $r_1, \dots, r_t$ arranged in a directed acyclic graph where gate $i$ computes $r_i(x) = \gamma_i(g_i(x, r_{<i}(x)), h_i(x, r_{<i}(x)))$ with $\gamma_i \in \{\IG, \DG\}$ and safe combiners $g_i, h_i \in G_{n+i-1}$, together with a monotone postprocessor $M \colon \Dfour^{n+t} \to \Dfour$ satisfying $f(x) = M(x, r_1(x), \dots, r_t(x))$.
+Let $\nuIGDG(f)$ denote the minimum $t$ over all $\mathrm{gapB\text{-}circuit}$ realizations of $f$.
+Over $\Kthree^n$, let $\nuPres(f)$ denote the minimum number of adaptive $\IG$ gates whose $\Kthree$-valued $P$-equivariant monotone pre-wires preserve $\leK$ toward $f$, and let $\kappaK(f)$ denote the minimum $t$ of a $\mathrm{gapB\text{-}circuit}$ using $\Kthree$-valued $G$-wires and a monotone, $P$-equivariant, $\Kthree$-preserving postprocessor realizing $f$ on $\Kthree^n$.
+\end{definition}
+
+The model $\mathrm{gapB\text{-}circuit}$ concerns adaptive dual-rail gate complexity within the carrier, separate from deletion-channel parameters or non-monotone negation occurrence count $\nuForm$ on $R^n \to R$.
+To analyze single-gate feasibility over an arbitrary preorder $\mathrm{rel}$ on a carrier $\alpha$ with symmetry $s$, let $f \colon \alpha \to \Dfour$ have plus-rail $f_1 \colon \alpha \to \{0, 1\}$.
+
+\begin{definition}[Single-Gate Transition Bands and Labelability Criteria]
+\label{def:criteria}
+For $y, z \in \alpha$, write $\mathrm{Dec}(y, z)$ when $\mathrm{rel}(y, z)$, $f_1(y) = 1$, and $f_1(z) = 0$.
+Define $Y = \{y : \exists z,\, \mathrm{Dec}(y, z)\}$, $Z = \{z : \exists y,\, \mathrm{Dec}(y, z)\}$, $YS = Y \cup s(Y)$, and $ZS = Z \cup s(Z)$.
+Set
+\[
+\mathrm{Band}_Z(w) \iff (\exists z \in ZS,\, \mathrm{rel}(z, w)) \land (\exists z \in ZS,\, \mathrm{rel}(w, z)),
+\]
+\[
+\mathrm{Band}_Y(w) \iff (\exists y \in YS,\, \mathrm{rel}(y, w)) \land (\exists y \in YS,\, \mathrm{rel}(w, y)),
+\]
+and write $\mathrm{Up}_{ZS}$ and $\mathrm{Up}_{YS}$ for the upward closures of $ZS$ and $YS$ under $\mathrm{rel}$.
+A subset $B \subseteq \alpha$ is $\mathrm{Labelable}(\mathrm{rel}, s, B)$ when there exists $\ell \colon \alpha \to \{0, 1\}$ constant along $\mathrm{rel}$ on $B$ and flipped by $s$ on $B$ ($\ell(s(w)) = \neg \ell(w)$ for $w \in B$).
+Define the three single-gate criteria
+\begin{align*}
+\mathrm{Crit}_{\IG}(\mathrm{rel}, s, f) &\iff (\forall y \in Y,\, \forall z \in ZS,\, \neg\,\mathrm{rel}(z, y)) \land \mathrm{Labelable}(\mathrm{rel}, s, \mathrm{Band}_Z), \\
+\mathrm{Crit}_{\DG}(\mathrm{rel}, s, f) &\iff (\forall z \in Z,\, \forall y \in YS,\, \neg\,\mathrm{rel}(z, y)) \land \mathrm{Labelable}(\mathrm{rel}, s, \mathrm{Band}_Y),
+\end{align*}
+and $\mathrm{Crit}_{K_3}(\mathrm{rel}, s, f)$ requiring $(\forall y \in Y,\, \forall z \in ZS,\, \neg\,\mathrm{rel}(z, y))$ together with labelings $\ell_Z$ on $\mathrm{Up}_{ZS}$ and $\ell_Y$ on $\mathrm{Up}_{YS}$ that remain constant along $\mathrm{rel}$, flip under $s$, and satisfy the opposite-sign coupling $\ell_Y(y) = \neg \ell_Z(z)$ for every pair $\mathrm{Dec}(y, z)$.
+\end{definition}
+
+Because every cut along $\mathrm{rel}(y, z)$ by $\IG(g, h)$ forces $g(y) = \U$ and $\isR(g(z))$ (while $\DG(g, h)$ forces $\isR(g(y))$ and $g(z) = \C$), and because a cut on $\Kthree$ forces the tighter relation $h(y) = P(g(z))$, single-gate soundness holds over any preorder $\mathrm{rel}$, while $\Kthree$ preservation completeness follows under the structural hypotheses of Lemma~\ref{lem:soundness}.
+
+\begin{lemma}[Single-Gate Cut Soundness and Kleene Preservation Equivalence]
+\label{lem:soundness}
+For arbitrary $(\alpha, \mathrm{rel}, s)$ and $f \colon \alpha \to \Dfour$, every monotone $P$-equivariant single-gate preservation factorization with gate $\IG$ (or $\DG$) implies $\mathrm{Crit}_{\IG}(\mathrm{rel}, s, f)$ (respectively $\mathrm{Crit}_{\DG}(\mathrm{rel}, s, f)$).
+Over $\Kthree$, every single-gate $\Kthree$ preservation factorization implies $\mathrm{Crit}_{K_3}(\mathrm{rel}, s, f)$, which in turn implies $\mathrm{Crit}_{\IG}(\mathrm{rel}, s, f)$.
+Furthermore, whenever $\mathrm{rel}$ is a preorder, $s$ is a $\mathrm{rel}$-preserving involution, $f$ is $P$-equivariant, and the upward closures are decidable, $\mathrm{Crit}_{K_3}(\mathrm{rel}, s, f)$ is equivalent to single-gate $\Kthree$ preservation $\nuPres(f) \le 1$.
+\end{lemma}
+
+If a subset $B$ contains a connected component under $\mathrm{rel}$ edges linking some $w \in B$ to $s(w)$, then $\mathrm{Labelable}(\mathrm{rel}, s, B)$ fails immediately because any labeling must be constant across connected components while flipping sign between $w$ and $s(w)$.
+This connected-component obstruction is the exact invariant tested by our exhaustive certificate replay in Section~\ref{sec:w50}.

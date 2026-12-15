@@ -1,0 +1,16 @@
+lean/.lake/
+.lake/
+__pycache__/
+*.pyc
+paper/*.aux
+*.log
+!verification/axcheck.log
+*.blg
+*.bbl
+*.out
+!verification/*.out
+!verification/kleene/*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz

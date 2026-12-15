@@ -1,0 +1,167 @@
+{
+  "a_w50_baseline": {
+    "w50_txt_sha256": "35573263f5252f7a20caafd0565c7efa37026c64f51300f3039ded62dd100cb8",
+    "w50_table_txt_sha256": "01f373fb4e2bf897641cf44046beac6c02c1f6154475d743de802541f52f847f",
+    "w50_mask": "11577628796297989324",
+    "table_rows_matched": 64,
+    "equiv_ok": true,
+    "extrema_ok": true,
+    "dec_pairs": 148,
+    "two_decrease_chains": 0,
+    "dec_k": 1
+  },
+  "b_cand50_replay": {
+    "full_w50_rerun": false,
+    "manifest_sha256": "74ac189b4a86d53d10d54d015187f30d2da589a3e52f50deb16d1be8040ab8af",
+    "dedekind_M6": 7828354,
+    "discharged": true,
+    "elapsed_seconds": 28.36,
+    "tally": {
+      "IG_IG": {
+        "hold": 0,
+        "part_i_violated": 0,
+        "invariant_component": 7828354
+      },
+      "IG_DG": {
+        "hold": 0,
+        "part_i_violated": 0,
+        "invariant_component": 7828354
+      },
+      "DG_IG": {
+        "hold": 0,
+        "part_i_violated": 0,
+        "invariant_component": 7828354
+      },
+      "DG_DG": {
+        "hold": 0,
+        "part_i_violated": 0,
+        "invariant_component": 7828354
+      }
+    }
+  },
+  "c_crosscheck": {
+    "bad_rows": 0,
+    "bad_crit": 0,
+    "total_checks": 1600,
+    "replay_crosscheck_out_sha256": "d8c45815fccd837eedf9be8132e25a211012f80bf2c7771dde382d61ea585046"
+  },
+  "d_upper_bound": {
+    "ok": true,
+    "pres_ok": true,
+    "m_match_64": true,
+    "m_extrema": true,
+    "m_equiv_4096": true,
+    "m_step_mono": true,
+    "g3h3_match_64": true,
+    "g3h3_extrema": true,
+    "g3h3_equiv_1024": true,
+    "g3h3_step_mono": true,
+    "upper_bound_out_sha256": "538033180aa89c28dea2d11a47aa062cb32db2dd814b128f4e99ab12a34065c1"
+  },
+  "e_n2_k3_costs": {
+    "n2_total_equiv_functions": 81,
+    "preservation_cost_distribution": {
+      "0": 13,
+      "1": 40,
+      "2": 28
+    },
+    "circuit_cost_distribution": {
+      "0": 13,
+      "1": 40,
+      "2": 28
+    },
+    "matches_k3_circuit_cost_json": true
+  },
+  "f_fh3_separation": {
+    "n3": {
+      "arity": 3,
+      "k3_points": 27,
+      "essential_coords": 3,
+      "one_gate_k3_preservation": true,
+      "crit_k3_holds": true,
+      "one_gate_d4_c_free_gate": true,
+      "one_gate_d4_matches": true,
+      "u_star_routes_through_C": true,
+      "raw_k3_6_assignments": 729,
+      "monotone_fork_configs": 81,
+      "dual_cut_configs": 2,
+      "valid_one_gate_k3_circuits_under_fork_search": 0,
+      "two_gate_k3_circuit_verified": true
+    },
+    "n4": {
+      "arity": 4,
+      "k3_points": 81,
+      "essential_coords": 4,
+      "one_gate_k3_preservation": true,
+      "crit_k3_holds": true,
+      "one_gate_d4_c_free_gate": true,
+      "one_gate_d4_matches": true,
+      "u_star_routes_through_C": true,
+      "raw_k3_6_assignments": 729,
+      "monotone_fork_configs": 81,
+      "dual_cut_configs": 2,
+      "valid_one_gate_k3_circuits_under_fork_search": 0,
+      "two_gate_k3_circuit_verified": true
+    }
+  },
+  "g_lean_axioms": {
+    "axcheck_log_sha256": "36e35c30255af2ef929782abd04af7e2f8f2c625c4fef8d0c5ed59a971ad0207",
+    "headline_entry_count": 53,
+    "headline_theorem_count": 52,
+    "headline_def_count": 1,
+    "no_axioms": 12,
+    "propext_only": 24,
+    "propext_quot_sound": 17,
+    "axcheck_all_entries": 94,
+    "axcheck_all_public_theorems": 93,
+    "axcheck_all_no_axioms_incl_1def": 35,
+    "axcheck_all_propext_only": 42,
+    "axcheck_all_propext_quot_sound": 17,
+    "classical_choice_count": 0,
+    "sorry_count": 0,
+    "stale_lean_axcheck_absent": true
+  },
+  "h_ast_stdlib": {
+    "pure_stdlib_verified": true,
+    "imports": {
+      "replay_cand50.py": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "pathlib",
+        "sys",
+        "time"
+      ],
+      "replay_crosscheck.py": [
+        "__future__",
+        "pathlib",
+        "random",
+        "replay_cand50",
+        "sys"
+      ],
+      "upper_bound_W50_3gate.py": [
+        "__future__",
+        "itertools",
+        "pathlib",
+        "sys"
+      ],
+      "verify_gapb_all.py": [
+        "__future__",
+        "argparse",
+        "ast",
+        "collections",
+        "hashlib",
+        "itertools",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "replay_crosscheck",
+        "subprocess",
+        "sys",
+        "upper_bound_W50_3gate"
+      ]
+    }
+  }
+}
